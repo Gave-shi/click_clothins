@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.js",
+      "use": "@vercel/node",
+      "config": {
+        "bundle": true,
+        "includeFiles": [
+          "models/**",
+          "controllers/**",
+          "routes/**",
+          "config/**",
+          "middleware/**",
+          "services/**",
+          "utils/**",
+          "seeders/**",
+          "ca.pem"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.js"
+    }
+  ]
+}
